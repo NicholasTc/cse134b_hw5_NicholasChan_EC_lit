@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Projects — Lit Framework Portfolio</title>
+    <meta name="description" content="Project gallery rebuilt with Lit Web Components." />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300..900&family=Space+Grotesk:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Nav -->
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Nicholas Theodorus Chan</span>
+        </div>
+        <nav class="links" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="projects.html">Projects</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="https://github.com/NicholasTc/cse134b_hw5_NicholasChan_EC_lit" target="_blank">Repo</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="wrap">
+      <!-- Hero -->
+      <section class="hero" aria-label="Projects intro">
+        <h1>Selected Work</h1>
+        <p class="lead">
+          A focused gallery of shipped projects—each card lists stack, results, and a responsive preview image.
+          Built with <strong>Lit Web Components</strong>.
+        </p>
+      </section>
+
+      <!-- Data Loading Controls -->
+      <section class="controls-section" aria-label="Project data controls">
+        <div class="controls">
+          <div class="data-loaders" role="toolbar" aria-label="Load project data">
+            <button type="button" id="loadLocalBtn" class="btn load-btn">
+              Load Local
+            </button>
+            <button type="button" id="loadRemoteBtn" class="btn load-btn load-btn--primary">
+              Load Remote
+            </button>
+            <a href="crud.html" class="btn load-btn">✎ Manage Projects</a>
+          </div>
+          <p id="loadStatus" class="load-status" role="status" aria-live="polite" hidden></p>
+        </div>
+      </section>
+
+      <!-- Projects Grid -->
+      <section aria-labelledby="gallery-title">
+        <h2 id="gallery-title" class="sr-only">Project gallery</h2>
+        <div class="project-cards-grid" id="projectCardsContainer">
+          <p class="empty-state">
+            Click <strong>"Load Local"</strong> or <strong>"Load Remote"</strong> above to load projects.
+          </p>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer>
+        <p>© 2025 • Nicholas Theodorus Chan</p>
+        <p class="muted small">Lit Framework Version — Extra Credit HW5</p>
+      </footer>
+    </main>
+
+    <script type="module" src="components/project-card.js"></script>
+    <script type="module" src="scripts/project-loader.js"></script>
+  </body>
+</html>
+

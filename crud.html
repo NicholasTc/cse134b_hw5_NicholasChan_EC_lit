@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Manage Projects — Lit Framework Portfolio</title>
+    <meta name="description" content="Create, update, and delete projects using localStorage." />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300..900&family=Space+Grotesk:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Nav -->
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Nicholas Theodorus Chan</span>
+        </div>
+        <nav class="links" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="projects.html">Projects</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="https://github.com/NicholasTc/cse134b_hw5_NicholasChan_EC_lit" target="_blank">Repo</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="wrap">
+      <!-- Hero -->
+      <section class="hero" aria-label="CRUD intro">
+        <h1>Manage Projects</h1>
+        <p class="lead">
+          Create, Update, and Delete project entries stored in your browser's local storage.
+        </p>
+        <div class="cta-buttons">
+          <a href="projects.html" class="btn">← Back to Projects</a>
+        </div>
+      </section>
+
+      <!-- Current Projects List -->
+      <section class="crud-section" aria-labelledby="list-title">
+        <div class="crud-card">
+          <h2 id="list-title">Current Projects</h2>
+          <p class="muted">Projects stored in localStorage. Select one to edit or delete.</p>
+          <div id="projectsList" class="projects-list" role="listbox" aria-label="Current projects">
+            <p class="no-projects">Loading projects...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Create Project Form -->
+      <section class="crud-section" aria-labelledby="create-title">
+        <div class="crud-card">
+          <h2 id="create-title">Create New Project</h2>
+          <form id="createForm" class="crud-form" novalidate>
+            <div class="form-group">
+              <label for="create-title-input">Title <span class="req">*</span></label>
+              <input type="text" id="create-title-input" name="title" required placeholder="Project Name" />
+            </div>
+            <div class="form-group">
+              <label for="create-description">Description <span class="req">*</span></label>
+              <textarea id="create-description" name="description" rows="3" required placeholder="Brief project description..."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="create-tags">Tags</label>
+              <input type="text" id="create-tags" name="tags" placeholder="React, TypeScript, API (comma-separated)" />
+            </div>
+            <div class="form-group">
+              <label for="create-image">Image URL</label>
+              <input type="url" id="create-image" name="image" placeholder="https://example.com/image.jpg" />
+            </div>
+            <div class="form-group">
+              <label for="create-link">Project Link</label>
+              <input type="url" id="create-link" name="link" placeholder="https://project-url.com" />
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Create Project</button>
+              <button type="reset" class="btn">Clear</button>
+            </div>
+            <p id="createStatus" class="form-status" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Update Project Form -->
+      <section class="crud-section" aria-labelledby="update-title">
+        <div class="crud-card">
+          <h2 id="update-title">Update Existing Project</h2>
+          <form id="updateForm" class="crud-form" novalidate>
+            <div class="form-group">
+              <label for="update-select">Select Project to Update <span class="req">*</span></label>
+              <select id="update-select" required>
+                <option value="">-- Select a project --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="update-title-input">Title <span class="req">*</span></label>
+              <input type="text" id="update-title-input" name="title" required placeholder="Project Name" />
+            </div>
+            <div class="form-group">
+              <label for="update-description">Description <span class="req">*</span></label>
+              <textarea id="update-description" name="description" rows="3" required placeholder="Brief project description..."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="update-tags">Tags</label>
+              <input type="text" id="update-tags" name="tags" placeholder="React, TypeScript, API (comma-separated)" />
+            </div>
+            <div class="form-group">
+              <label for="update-image">Image URL</label>
+              <input type="url" id="update-image" name="image" placeholder="https://example.com/image.jpg" />
+            </div>
+            <div class="form-group">
+              <label for="update-link">Project Link</label>
+              <input type="url" id="update-link" name="link" placeholder="https://project-url.com" />
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Save Changes</button>
+            </div>
+            <p id="updateStatus" class="form-status" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Delete Project -->
+      <section class="crud-section" aria-labelledby="delete-title">
+        <div class="crud-card">
+          <h2 id="delete-title">Delete Project</h2>
+          <form id="deleteForm" class="crud-form">
+            <div class="form-group">
+              <label for="delete-select">Select Project to Delete <span class="req">*</span></label>
+              <select id="delete-select" required>
+                <option value="">-- Select a project --</option>
+              </select>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-danger">Delete Project</button>
+            </div>
+            <p id="deleteStatus" class="form-status" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer>
+        <p>© 2025 • Nicholas Theodorus Chan</p>
+        <p class="muted small">Lit Framework Version — Extra Credit HW5</p>
+      </footer>
+    </main>
+
+    <script type="module" src="scripts/project-crud.js"></script>
+  </body>
+</html>

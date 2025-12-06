@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nicholas Theodorus Chan — Lit Framework Portfolio</title>
+    <meta
+      name="description"
+      content="HW5 Extra Credit: Full portfolio rebuilt using Lit Web Components framework."
+    />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300..900&family=Space+Grotesk:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- Skip to main content link -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Nav -->
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>Nicholas Theodorus Chan</span>
+        </div>
+        <nav class="links" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="projects.html">Projects</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="https://github.com/NicholasTc/cse134b_hw5_NicholasChan_EC_lit" target="_blank">Repo</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="wrap">
+      <!-- Hero Section -->
+      <section class="hero" aria-label="Intro">
+        <h1>Building clean, testable products that ship.</h1>
+        <p class="lead">
+          This is the <strong>Lit Framework</strong> version of my portfolio, rebuilt for 
+          <strong>CSE 134B HW5 Extra Credit</strong>. Compare this to the 
+          <a href="https://github.com/NicholasTc/cse134b_hw5_NicholasChan" target="_blank" class="accent-link">vanilla JS version</a>.
+        </p>
+        <div class="cta-buttons">
+          <a href="projects.html" class="btn btn-primary">View Projects</a>
+          <a href="#about" class="btn">Learn More</a>
+        </div>
+
+        <!-- Hero Image -->
+        <div class="hero-media" aria-hidden="true">
+          <img 
+            src="https://picsum.photos/1200/650?random=100" 
+            alt="Project montage placeholder"
+            width="1200"
+            height="650"
+            loading="lazy"
+          />
+        </div>
+      </section>
+
+      <!-- Featured Projects Section -->
+      <section id="projects" class="section" aria-labelledby="projects-title">
+        <div class="section-header">
+          <h2 id="projects-title">Highlighted Projects</h2>
+          <p class="muted">Built with modern web technologies. Click to explore.</p>
+        </div>
+
+        <!-- Data Loading Controls -->
+        <div class="controls">
+          <div class="data-loaders" role="toolbar" aria-label="Load project data">
+            <button type="button" id="loadLocalBtn" class="btn load-btn">
+              Load Local
+            </button>
+            <button type="button" id="loadRemoteBtn" class="btn load-btn load-btn--primary">
+              Load Remote
+            </button>
+            <a href="crud.html" class="btn load-btn">✎ Manage</a>
+          </div>
+          <p id="loadStatus" class="load-status" role="status" aria-live="polite" hidden></p>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="project-cards-grid" id="projectCardsContainer">
+          <p class="empty-state">
+            Click <strong>"Load Local"</strong> or <strong>"Load Remote"</strong> to load projects.
+          </p>
+        </div>
+      </section>
+
+      <!-- About Section -->
+      <section id="about" class="section about-section" aria-labelledby="about-title">
+        <h2 id="about-title">About</h2>
+        <p class="muted">
+          I am a senior CS student at UCSD with internship experience building
+          fast, reliable web apps end-to-end. I've shipped AI résumé tools
+          (Flask + React + MongoDB), built Spring Boot REST APIs with solid
+          validation and low latency, and launched production sites with
+          WordPress/Elementor, JavaScript, and Cloudflare.
+        </p>
+        <p class="muted">
+          <strong>Skills:</strong> Frontend (React/JS/HTML/CSS) · Backend
+          (Flask, Spring Boot) · Data/Infra (MySQL, Docker) · Tools (Git, CI,
+          Linux)
+        </p>
+      </section>
+
+      <!-- Contact Section -->
+      <section id="contact" class="section contact-section">
+        <h2>Contact</h2>
+        <p class="muted">
+          Email me at
+          <a class="accent-link" href="mailto:nicholastc14@gmail.com">nicholastc14@gmail.com</a>. 
+          Based in San Diego, CA.
+        </p>
+      </section>
+
+      <!-- Footer -->
+      <footer>
+        <p>© 2025 • Nicholas Theodorus Chan</p>
+        <p class="muted small">Lit Framework Version — Extra Credit HW5</p>
+      </footer>
+    </main>
+
+    <!-- Lit Component -->
+    <script type="module" src="components/project-card.js"></script>
+    <!-- Data Loader -->
+    <script type="module" src="scripts/project-loader.js"></script>
+  </body>
+</html>

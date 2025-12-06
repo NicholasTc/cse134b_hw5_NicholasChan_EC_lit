@@ -1,0 +1,650 @@
+/* ================== Lit Framework Version - Full Styles ================== */
+/* Extra Credit: HW5 - Complete Portfolio Recreation */
+
+:root {
+  --bg: #0b0f17;
+  --surface: #0f172a;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --line: #1f2a3b;
+  --accent: #60a5fa;
+  --radius: 16px;
+  --shadow: 0 18px 50px rgba(2, 6, 23, 0.35);
+  --wrap: 75rem;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-display: "Space Grotesk", var(--font-body);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wrap {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ================== Skip Link ================== */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  padding: 0.75rem 1.5rem;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+  border-radius: 0 0 8px 8px;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* ================== Navigation ================== */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(8px);
+  background: color-mix(in oklab, var(--bg) 65%, transparent);
+  border-bottom: 1px solid color-mix(in oklab, var(--line) 70%, transparent);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 4rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font: 600 1rem/1 var(--font-display);
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 24px var(--accent);
+  animation: pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.12); opacity: 0.85; }
+}
+
+.links {
+  display: flex;
+  gap: 22px;
+}
+
+.links a {
+  color: var(--muted);
+  transition: color 0.2s ease;
+}
+
+.links a:hover {
+  color: var(--text);
+}
+
+/* ================== Hero Section ================== */
+.hero {
+  padding: 5rem 0 2rem;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 6vw, 64px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.75rem;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: clamp(16px, 2.2vw, 20px);
+  max-width: 45rem;
+  margin: 0;
+}
+
+.accent-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.accent-link:hover {
+  color: var(--text);
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+/* Hero Media */
+.hero-media {
+  margin-top: 2.5rem;
+  border-radius: calc(var(--radius) + 8px);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  box-shadow: var(--shadow);
+  border: 1px solid color-mix(in oklab, var(--line) 60%, transparent);
+}
+
+.hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ================== Sections ================== */
+.section {
+  margin-top: 3rem;
+}
+
+.section h2 {
+  font-size: 1.75rem;
+  margin: 0 0 0.75rem;
+}
+
+.section-header {
+  margin-bottom: 1rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 0.85rem;
+}
+
+/* ================== Buttons ================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--line) 70%, transparent);
+  background: var(--surface);
+  color: var(--text);
+  font: 600 0.95rem/1 var(--font-body);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+}
+
+.btn:hover {
+  border-color: color-mix(in oklab, var(--accent) 50%, transparent);
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: color-mix(in oklab, var(--accent) 20%, var(--surface));
+  border-color: color-mix(in oklab, var(--accent) 45%, transparent);
+}
+
+.btn-primary:hover {
+  background: color-mix(in oklab, var(--accent) 30%, var(--surface));
+}
+
+.load-btn {
+  padding: 0.625rem 1.125rem;
+  font-size: 0.9rem;
+}
+
+.load-btn--primary {
+  background: color-mix(in oklab, var(--accent) 20%, var(--surface));
+  border-color: color-mix(in oklab, var(--accent) 45%, transparent);
+}
+
+/* ================== Controls ================== */
+.controls-section {
+  margin: 1rem 0;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.data-loaders {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Status Messages */
+.load-status {
+  padding: 0.5rem 0.875rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+}
+
+.load-status[hidden] { display: none; }
+
+.load-status--loading {
+  background: color-mix(in oklab, var(--accent) 15%, transparent);
+  color: var(--accent);
+}
+
+.load-status--success {
+  background: color-mix(in oklab, #22c55e 15%, transparent);
+  color: #4ade80;
+}
+
+.load-status--error {
+  background: color-mix(in oklab, #ef4444 15%, transparent);
+  color: #f87171;
+}
+
+/* ================== Project Cards Grid ================== */
+.project-cards-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  margin-top: 1.5rem;
+}
+
+.project-cards-grid project-card {
+  animation: cardFadeIn 0.4s ease-out both;
+}
+
+.project-cards-grid project-card:nth-child(1) { animation-delay: 0.05s; }
+.project-cards-grid project-card:nth-child(2) { animation-delay: 0.1s; }
+.project-cards-grid project-card:nth-child(3) { animation-delay: 0.15s; }
+.project-cards-grid project-card:nth-child(4) { animation-delay: 0.2s; }
+.project-cards-grid project-card:nth-child(5) { animation-delay: 0.25s; }
+.project-cards-grid project-card:nth-child(6) { animation-delay: 0.3s; }
+
+@keyframes cardFadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Loading Spinner */
+.loading-spinner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 3rem;
+  grid-column: 1 / -1;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid color-mix(in oklab, var(--accent) 20%, transparent);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-spinner p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Empty State */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3rem;
+  color: var(--muted);
+  background: color-mix(in oklab, var(--surface) 50%, transparent);
+  border: 2px dashed color-mix(in oklab, var(--line) 60%, transparent);
+  border-radius: var(--radius);
+}
+
+.empty-state strong {
+  color: var(--accent);
+}
+
+.no-projects {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2rem;
+  color: var(--muted);
+}
+
+/* ================== About Section ================== */
+.about-section {
+  padding: 2rem;
+  background: var(--surface);
+  border: 1px solid color-mix(in oklab, var(--line) 60%, transparent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.about-card {
+  background: var(--surface);
+  border: 1px solid color-mix(in oklab, var(--line) 60%, transparent);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.about-card h3 {
+  margin: 0 0 0.5rem;
+}
+
+.about-card p {
+  margin: 0.5rem 0;
+}
+
+/* Skills Grid */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+.skill-card {
+  background: var(--surface);
+  border: 1px solid color-mix(in oklab, var(--line) 60%, transparent);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.skill-card h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+.skill-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.skill-list li {
+  padding: 0.25rem 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ================== Contact Section ================== */
+.contact-section {
+  margin-top: 2rem;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 800px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.contact-card {
+  background: var(--surface);
+  border: 1px solid color-mix(in oklab, var(--line) 60%, transparent);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.contact-card h2 {
+  margin: 0 0 1rem;
+  font-size: 1.35rem;
+}
+
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.contact-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--line) 40%, transparent);
+}
+
+.contact-list li:last-child {
+  border-bottom: none;
+}
+
+.contact-label {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ================== Forms ================== */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.form-group .req {
+  color: #f87171;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  padding: 0.75rem 1rem;
+  background: color-mix(in oklab, var(--surface) 85%, transparent);
+  border: 1px solid color-mix(in oklab, var(--line) 70%, transparent);
+  border-radius: 10px;
+  color: var(--text);
+  font: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: color-mix(in oklab, var(--accent) 60%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 20%, transparent);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.btn-danger {
+  background: color-mix(in oklab, #ef4444 20%, var(--surface));
+  border-color: color-mix(in oklab, #ef4444 50%, transparent);
+  color: #fca5a5;
+}
+
+/* Form Status */
+.form-status {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.form-status[hidden] { display: none; }
+
+.form-status--success {
+  background: color-mix(in oklab, #22c55e 15%, transparent);
+  color: #4ade80;
+}
+
+.form-status--error {
+  background: color-mix(in oklab, #ef4444 15%, transparent);
+  color: #f87171;
+}
+
+/* ================== CRUD Page ================== */
+.crud-section {
+  margin-top: 1.5rem;
+}
+
+.crud-card {
+  background: var(--surface);
+  border: 1px solid color-mix(in oklab, var(--line) 60%, transparent);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.crud-card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.crud-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 1rem 0;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.project-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: color-mix(in oklab, var(--surface) 80%, transparent);
+  border: 1px solid color-mix(in oklab, var(--line) 50%, transparent);
+  border-radius: 10px;
+}
+
+.project-item-title {
+  font-weight: 500;
+}
+
+.project-item-tags {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* ================== Footer ================== */
+footer {
+  border-top: 1px solid color-mix(in oklab, var(--line) 60%, transparent);
+  margin-top: 4rem;
+  padding: 1.5rem 0;
+  text-align: center;
+}
+
+footer p {
+  margin: 0.25rem 0;
+}
+
+/* ================== Utilities ================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* ================== Responsive ================== */
+@media (max-width: 620px) {
+  .project-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .nav-inner {
+    flex-direction: column;
+    height: auto;
+    padding: 0.75rem 0;
+    gap: 0.5rem;
+  }
+  
+  .links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  
+  .hero {
+    padding: 3rem 0 1.5rem;
+  }
+  
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+}
